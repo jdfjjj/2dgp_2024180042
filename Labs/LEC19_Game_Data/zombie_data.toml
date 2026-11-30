@@ -1,0 +1,7 @@
+zombies = [
+  { name = "sana", x = 300, y = 500, size = 1.0, loc_no = 0 },
+  { name = "momo", x = 500, y = 700, size = 1.1, loc_no = 1 },
+  { name = "mina", x = 700, y = 300, size = 1.3, loc_no = 2 },
+  { name = "dahyun", x = 900, y = 600, size = 0.9, loc_no = 3 },
+  { name = "nayeon", x = 1100, y = 800, size = 1.4, loc_no = 3 }
+]

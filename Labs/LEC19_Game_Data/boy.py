@@ -85,6 +85,35 @@ class Boy:
         )
 
 
+    def __getstate__(self):
+        return {
+            'x': self.x,
+            'y': self.y,
+            'frame': self.frame,
+            'xdir': self.xdir,
+            'ydir': self.ydir,
+            'face_dir': self.face_dir,
+            'pressed_keys': self.pressed_keys,
+            'ball_count': self.ball_count,
+            'state': self.state,
+        }
+
+    def __setstate__(self, state):
+        self.__init__()
+        self.x = state['x']
+        self.y = state['y']
+        self.xdir = state['xdir']
+        self.ydir = state['ydir']
+        self.face_dir = state['face_dir']
+        self.pressed_keys = set(state['pressed_keys'])
+        self.ball_count = state['ball_count']
+
+        if state['state'] == 'RUN':
+            self.start_run()
+        elif state['state'] != 'IDLE':
+            raise ValueError(f"Unknown boy state: {state['state']}")
+        self.frame = state['frame']
+
     def on_enter_IDLE(self):
         self.states['IDLE'].enter(self)
 

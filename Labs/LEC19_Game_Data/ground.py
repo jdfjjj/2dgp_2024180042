@@ -6,6 +6,12 @@ class Ground:
         self.image = load_image('TUK_GROUND.png')
 
 
+    def __getstate__(self):
+        return {}
+
+    def __setstate__(self, state):
+        self.__init__()
+
     def update(self):
         pass
 
